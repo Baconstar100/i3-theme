@@ -26,10 +26,10 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
     curl
 
 echo "==> Creating target directories..."
-mkdir -p "$HOME/.config" "$HOME/.local"
+mkdir -p "$HOME/.config" "$HOME/.local" "$DOTFILES_DIR/rofi"
 
 echo "==> Symlinking configuration directories..."
-for dir in alacritty i3 picom polybar; do
+for dir in alacritty i3 picom polybar rofi; do
     if [ -d "$DOTFILES_DIR/$dir" ]; then
         if [ -e "$HOME/.config/$dir" ] && [ ! -L "$HOME/.config/$dir" ]; then
             mv "$HOME/.config/$dir" "$HOME/.config/${dir}.bak.$(date +%s)"
