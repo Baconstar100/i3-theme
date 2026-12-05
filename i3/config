@@ -245,4 +245,4 @@ bindsym $mod+d exec rofi -show drun
 exec_always --no-startup-id picom --config ~/.config/picom/picom.conf -b
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 # Point this to a cyberpunk wallpaper once downloaded:
- exec_always --no-startup-id feh --not-xinerama --bg-fill ~/Pictures/wallpaper/wallpaper.jpeg
+ exec_always --no-startup-id feh --no-xinerama --bg-fill ~/Pictures/wallpaper/wallpaper.jpeg
