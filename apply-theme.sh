@@ -3,6 +3,7 @@ set -uo pipefail
 
 XRES_FILE="${XRES_FILE:-$HOME/.Xresources}"
 ALACRITTY_COLORS="${ALACRITTY_COLORS:-$HOME/.config/alacritty/colors.toml}"
+ROFI_COLORS="${ROFI_COLORS:-$HOME/.config/rofi/colors.rasi}"
 
 XRDB_OUT=""
 if command -v xrdb >/dev/null 2>&1; then
@@ -94,3 +95,15 @@ white   = "$B_WHITE"
 EOF
 
 echo "Wrote $ALACRITTY_COLORS"
+
+cat > "$ROFI_COLORS" <<EOF
+* {
+    background: "$BG";
+    foreground: "$FG";
+    selected-background: "$B_BLUE";
+    selected-foreground: "$FG";
+    alternate-background: "$B_BLACK";
+}
+EOF
+
+echo "Wrote $ROFI_COLORS"

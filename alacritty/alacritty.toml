@@ -28,34 +28,34 @@ style = "Bold"
 family = "JetBrains Mono"
 style = "Italic"
 
-[colors.primary]
-background = "#0a0e17"
-foreground = "#d0e1f9"
+#[colors.primary]
+#background = "#0a0e17"
+#foreground = "#d0e1f9"
 
-[colors.cursor]
-text = "#0a0e17"
-cursor = "#fcee09"
+#[colors.cursor]
+#text = "#0a0e17"
+#cursor = "#fcee09"
 
-[colors.selection]
-text = "#0a0e17"
-background = "#00f0ff"
+#[colors.selection]
+#text = "#0a0e17"
+#background = "#00f0ff"
 
-[colors.normal]
-black   = "#161b29"
-red     = "#ff0055"
-green   = "#00ff9f"
-yellow  = "#fcee09"
-blue    = "#00b8ff"
-magenta = "#bd00ff"
-cyan    = "#00f0ff"
-white   = "#d0e1f9"
+#[colors.normal]
+#black   = "#161b29"
+#red     = "#ff0055"
+#green   = "#00ff9f"
+#yellow  = "#fcee09"
+#blue    = "#00b8ff"
+#magenta = "#bd00ff"
+#cyan    = "#00f0ff"
+#white   = "#d0e1f9"
 
-[colors.bright]
-black   = "#565f89"
-red     = "#ff2a6d"
-green   = "#39ff14"
-yellow  = "#fff01f"
-blue    = "#4dd2ff"
-magenta = "#d580ff"
-cyan    = "#66f7ff"
-white   = "#ffffff"
+#[colors.bright]
+#black   = "#565f89"
+#red     = "#ff2a6d"
+#green   = "#39ff14"
+#yellow  = "#fff01f"
+#blue    = "#4dd2ff"
+#magenta = "#d580ff"
+#cyan    = "#66f7ff"
+#white   = "#ffffff"
