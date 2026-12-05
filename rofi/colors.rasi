@@ -1,0 +1,23 @@
+* {
+    background:  #140c2e;
+    foreground:  #e0aaff;
+    cursor:      #00ffff;
+
+    black:       #140c2e;
+    red:         #ff0055;
+    green:       #72f1b8;
+    yellow:      #ffee00;
+    blue:        #00ffff;
+    magenta:     #ff1ead;
+    cyan:        #03edf9;
+    white:       #e0aaff;
+
+    bblack:      #2a2f45;
+    bred:        #ff2a85;
+    bgreen:      #72f1b8;
+    byellow:     #fede5d;
+    bblue:       #00ffff;
+    bmagenta:    #ff1ead;
+    bcyan:       #03edf9;
+    bwhite:      #ffffff;
+}

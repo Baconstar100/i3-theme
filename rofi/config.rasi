@@ -1,1 +1,80 @@
 @import "colors.rasi"
+
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+}
+
+window {
+    background-color: @background;
+    border:           3px;
+    border-color:     @magenta;
+    padding:          5px;
+    width:            35%;
+}
+
+mainbox {
+    background-color: @background;
+    children:         [ inputbar, listview ];
+    spacing:          10px;
+}
+
+inputbar {
+    background-color: @bblack;
+    border:           3px;
+    border-color:     @magenta;
+    padding:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    background-color: inherit;
+    text-color:       @yellow;
+    padding:          0px 8px 0px 0px;
+}
+
+entry {
+    background-color: inherit;
+    text-color:       @white;
+}
+
+listview {
+    background-color: @background;
+    lines:            10;
+    columns:          1;
+    fixed-height:     true;
+    spacing:          4px;
+    border:           0px;
+}
+
+element {
+    padding:          6px 10px;
+}
+
+element normal.normal {
+    background-color: @background;
+    text-color:       @yellow;
+}
+
+element alternate.normal {
+    background-color: @background;
+    text-color:       @yellow;
+}
+
+element selected.normal {
+    background-color: @magenta;
+    text-color:       @background;
+    border:           0px;
+    border-color:     @magenta;
+}
+
+element-text {
+    background-color: inherit;
+    text-color:       inherit;
+}
+
+element-icon {
+    background-color: inherit;
+    size:             20px;
+    padding:          0px 8px 0px 0px;
+}

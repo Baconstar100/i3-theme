@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 XRES_FILE="${XRES_FILE:-$HOME/.Xresources}"
 ALACRITTY_COLORS="${ALACRITTY_COLORS:-$HOME/.config/alacritty/colors.toml}"
 ROFI_COLORS="${ROFI_COLORS:-$HOME/.config/rofi/colors.rasi}"
+
+[ -f "$XRES_FILE" ] || XRES_FILE="$SCRIPT_DIR/.Xresources"
 
 XRDB_OUT=""
 if command -v xrdb >/dev/null 2>&1; then
@@ -61,8 +65,7 @@ B_MAGENTA="${B_MAGENTA:-#ff1ead}"
 B_CYAN="${B_CYAN:-#03edf9}"
 B_WHITE="${B_WHITE:-#ffffff}"
 
-TARGET_DIR="$(dirname "$ALACRITTY_COLORS")"
-mkdir -p "$TARGET_DIR"
+mkdir -p "$(dirname "$ALACRITTY_COLORS")" "$(dirname "$ROFI_COLORS")"
 
 cat > "$ALACRITTY_COLORS" <<EOF
 [colors.primary]
@@ -98,11 +101,27 @@ echo "Wrote $ALACRITTY_COLORS"
 
 cat > "$ROFI_COLORS" <<EOF
 * {
-    background: "$BG";
-    foreground: "$FG";
-    selected-background: "$B_BLUE";
-    selected-foreground: "$FG";
-    alternate-background: "$B_BLACK";
+    background:  $BG;
+    foreground:  $FG;
+    cursor:      $CURSOR;
+
+    black:       $BLACK;
+    red:         $RED;
+    green:       $GREEN;
+    yellow:      $YELLOW;
+    blue:        $BLUE;
+    magenta:     $MAGENTA;
+    cyan:        $CYAN;
+    white:       $WHITE;
+
+    bblack:      $B_BLACK;
+    bred:        $B_RED;
+    bgreen:      $B_GREEN;
+    byellow:     $B_YELLOW;
+    bblue:       $B_BLUE;
+    bmagenta:    $B_MAGENTA;
+    bcyan:       $B_CYAN;
+    bwhite:      $B_WHITE;
 }
 EOF
 

@@ -199,6 +199,11 @@ bindsym $mod+r mode "resize"
 # To align monitors correctly using arandr
 exec_always --no-startup-id ~/.screenlayout/screenlayout.sh
 
+# Cheat sheet for i3 keybindings. Press $mod+Shift+h to open a terminal with a list of all keybindings.
+bindsym $mod+Shift+h exec --no-startup-id alacritty -t "i3 Keybindings" -e sh -c 'grep -E "^[[:space:]]*bindsym[[:space:]]+" ~/.config/i3/config | less -R'
+for_window [title="i3 Keybindings"] floating enable, resize set 900 600, move position center
+
+
 # --- CYBERPUNK THEME & GAPS ---
 font pango:JetBrains Mono Bold 10
 
