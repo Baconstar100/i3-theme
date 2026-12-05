@@ -1,0 +1,24 @@
+! ~/.Xresources — Master Synthweave Palette
+*background:  #140c2e
+*foreground:  #e0aaff
+*cursorColor: #00ffff
+
+! Core Accents
+*black:  #140c2e
+*red:  #ff0055
+*green:  #72f1b8
+*yellow:  #ffee00
+*blue:  #00ffff
+*magenta:  #ff1ead
+*cyan:  #03edf9
+*white:  #e0aaff
+
+! Bright Accents
+*b-black:  #2a2f45
+*b-red:  #ff2a85
+*b-green: #72f1b8
+*b-yellow: #fede5d
+*b-blue: #00ffff
+*b-magenta: #ff1ead
+*b-cyan: #03edf9
+*b-white: #ffffff
