@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -uo pipefail
 
-XRES_FILE="${XRES_FILE:-$HOME/theme/i3-theme/.Xresources}"
+XRES_FILE="${XRES_FILE:-$HOME/.Xresources}"
 ALACRITTY_COLORS="${ALACRITTY_COLORS:-$HOME/.config/alacritty/colors.toml}"
-PICOM_CONF="${PICOM_CONF:-$HOME/.config/picom/picom.conf}"
 
-# Load ~/.Xresources into X11 if present
-if [ -f "$XRES_FILE" ]; then
-    xrdb -merge "$XRES_FILE"
+XRDB_OUT=""
+if command -v xrdb >/dev/null 2>&1; then
+    if [ -f "$XRES_FILE" ]; then
+        xrdb -merge "$XRES_FILE" 2>/dev/null || true
+    fi
+    XRDB_OUT=$(xrdb -query 2>/dev/null || true)
 fi
 
 get_col() {
     local key="$1"
-    xrdb -query | awk -v k="$key:" '$1 == k {val = $2} END {print val}'
+    printf '%s\n' "$XRDB_OUT" | awk -v k="$key:" '$1 == k {val = $2} END {print val}'
 }
 
 BG=$(get_col "*background")
@@ -37,7 +39,7 @@ B_MAGENTA=$(get_col "*b-magenta")
 B_CYAN=$(get_col "*b-cyan")
 B_WHITE=$(get_col "*b-white")
 
-# Fallbacks matching your Synthweave palette
+# Synthweave defaults if xrdb is empty or missing a key
 BG="${BG:-#140c2e}"
 FG="${FG:-#e0aaff}"
 CURSOR="${CURSOR:-#00ffff}"
@@ -58,9 +60,9 @@ B_MAGENTA="${B_MAGENTA:-#ff1ead}"
 B_CYAN="${B_CYAN:-#03edf9}"
 B_WHITE="${B_WHITE:-#ffffff}"
 
-mkdir -p "$(dirname "$ALACRITTY_COLORS")"
+TARGET_DIR="$(dirname "$ALACRITTY_COLORS")"
+mkdir -p "$TARGET_DIR"
 
-# 1. Generate Alacritty color file
 cat > "$ALACRITTY_COLORS" <<EOF
 [colors.primary]
 background = "$BG"
@@ -91,21 +93,4 @@ cyan    = "$B_CYAN"
 white   = "$B_WHITE"
 EOF
 
-# 2. Update Picom shadow-color if configured
-if [ -f "$PICOM_CONF" ]; then
-    if grep -q '^shadow-color =' "$PICOM_CONF"; then
-        sed -i -E "s|^shadow-color = .*|shadow-color = \"$BLUE\";|" "$PICOM_CONF"
-    fi
-fi
-
-# 3. Reload i3, Picom, and Polybar
-i3-msg reload >/dev/null 2>&1 || true
-
-if pgrep -x picom >/dev/null 2>&1 && [ -f "$PICOM_CONF" ]; then
-    pkill -x picom
-    picom --config "$PICOM_CONF" -b
-fi
-
-if [ -x "$HOME/.config/polybar/launch.sh" ]; then
-    "$HOME/.config/polybar/launch.sh" >/dev/null 2>&1 &
-fi
+echo "Wrote $ALACRITTY_COLORS"

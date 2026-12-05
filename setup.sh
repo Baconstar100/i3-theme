@@ -1,4 +1,3 @@
-cat << 'EOF' > setup.sh
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -8,8 +7,7 @@ echo "==> Updating apt package index..."
 sudo apt-get update
 
 echo "==> Installing i3 desktop environment & utilities..."
-sudo apt-get install -y \
-    xorg \
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
     x11-xserver-utils \
     x11-utils \
     i3-wm \
@@ -37,6 +35,7 @@ for dir in alacritty i3 picom polybar; do
             mv "$HOME/.config/$dir" "$HOME/.config/${dir}.bak.$(date +%s)"
         fi
         ln -sfn "$DOTFILES_DIR/$dir" "$HOME/.config/$dir"
+        echo "Linked ~/.config/$dir -> $DOTFILES_DIR/$dir"
     fi
 done
 
@@ -46,6 +45,7 @@ if [ -d "$DOTFILES_DIR/bin" ]; then
     fi
     ln -sfn "$DOTFILES_DIR/bin" "$HOME/.local/bin"
     chmod +x "$DOTFILES_DIR/bin/"* 2>/dev/null || true
+    echo "Linked ~/.local/bin -> $DOTFILES_DIR/bin"
 fi
 
 if [ -f "$DOTFILES_DIR/.Xresources" ]; then
@@ -53,6 +53,7 @@ if [ -f "$DOTFILES_DIR/.Xresources" ]; then
         mv "$HOME/.Xresources" "$HOME/.Xresources.bak.$(date +%s)"
     fi
     ln -sfn "$DOTFILES_DIR/.Xresources" "$HOME/.Xresources"
+    echo "Linked ~/.Xresources -> $DOTFILES_DIR/.Xresources"
 fi
 
 if [ -x "$DOTFILES_DIR/polybar/launch.sh" ]; then
@@ -69,5 +70,3 @@ if [ -x "$HOME/.local/bin/apply-theme.sh" ]; then
 fi
 
 echo "==> Setup complete!"
-EOF
-chmod +x setup.sh
