@@ -4,7 +4,6 @@
 #normal.style = 'Medium'
 #size = 12
 
-[general]
 import = [
 	"~/.config/alacritty/colors.toml"
 ]
